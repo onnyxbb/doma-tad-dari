@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Domā, tad dari!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f7f7f7;
+        }
+        header {
+            background: #009dff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            background: #333;
+            padding: 10px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        section {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        input, select, textarea {
+            padding: 10px;
+            font-size: 1rem;
+        }
+        button {
+            padding: 12px;
+            background: #009dff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: #009dff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Domā, tad dari!</h1>
+        <p>Palīdzam skolēniem, privātstundu pa privātstundai.</p>
+    </header>
+
+    <section id="about">
+        <h2>Kā mēs strādājam?</h2>
+        <p>
+            <!-- Fill this in with your explanation of your workflow. -->
+            Write about how sessions work, how you help the student, etc.
+        </p>
+    </section>
+
+    <section id="booking">
+        <h2>Rezervē privātstundu</h2>
+        <form action="https://formsubmit.co/domataddari@inbox.lv" method="POST">
+            <input type="hidden" name="_subject" value="Jauna privātstundas rezervācija!">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <label>Vārds, Uzvārds, Klase</label>
+            <input type="text" name="name" required />
+
+            <label>Priekšmets</label>
+            <select name="subject" required>
+                <option value="math">Matemātika</option>
+                <option value="physics">Fizika</option>
+                <option value="politics">Sociālās zinības</option>
+                <option value="history">Vēsture</option>
+                <option value="english">Angļu valoda</option>
+                <option value="russian">Krievu valoda</option>
+                <option value="latvian">Latviešu valoda un literatūra</option>
+                <option value="other">Cits (raksti komentārā)</option>
+            </select>
+
+            <label>Kommentāri (Kas ir vajadzīgā tēma, kura jāmāca?)</label>
+            <textarea name="comments" rows="4"></textarea>
+
+            <button type="submit">Apstiprināt</button>
+        </form>
+
+        <p id="confirmation" style="display:none; margin-top:20px; color:green; font-weight:bold;">
+            Jūs apstiprinājāt privātstundu! Drīzā laikā ar Jums sazināsies mācību mentors.
+        </p>
+    </section>
+
+    <section id="contact">
+        <h2>Kontakti</h2>
+        <p>Email: domataddari@inbox.lv</p>
+        <p>Instagram: @domataddari</p>
+        <p>Tālr. numurs: +371 23 309 679</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Domā, tad dari</p>
+    </footer>
+
+    <script>
+        // Simple booking form handler
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Normally you'd send this data to a backend or Google Form
+            document.getElementById('confirmation').style.display = 'block';
+            this.reset();
+        });
+    </script>
+</body>
+</html>
